@@ -3,33 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zeez - Connect, Share, Vibe</title>
+<title>Zeez ✨</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f0e6ff;min-height:100vh}
-.top{background:linear-gradient(135deg,#7b2ff7,#a855f7);color:#fff;text-align:center;padding:28px 16px 20px;border-radius:0 0 28px 28px}
-.top h1{font-size:42px}
-.card{background:#fff;max-width:420px;margin:-10px auto 20px;padding:24px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
-.card h2{text-align:center;font-size:24px}
-.sub{text-align:center;color:#666;margin:6px 0 18px;font-size:14px}
-label{font-size:13px;font-weight:bold}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:6px 0 14px;font-size:15px}
+body{background:linear-gradient(180deg,#f5f0ff,#ffeef8);min-height:100vh;padding-bottom:80px}
+.top{background:linear-gradient(135deg,#7b2ff7,#ff2e9a,#ff8a00);color:#fff;text-align:center;padding:26px 16px 30px;border-radius:0 0 30px 30px}
+.top h1{font-size:44px}
+.top p{opacity:.9}
+.card{background:#fff;max-width:430px;margin:-14px auto 20px;padding:24px;border-radius:22px;box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.card h2{text-align:center;font-size:25px}
+.sub{text-align:center;color:#777;margin:6px 0 16px;font-size:14px}
+label{font-size:13px;font-weight:700}
+input{width:100%;padding:13px;border:1.5px solid #eee;border-radius:12px;margin:6px 0 13px;font-size:15px}
 .pass{position:relative}
-.pass button{position:absolute;right:10px;top:15px;border:none;background:none;font-size:18px;cursor:pointer}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#7b2ff7,#a855f7);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.pass button{position:absolute;right:10px;top:15px;border:none;background:none;font-size:19px;cursor:pointer}
+.btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#7b2ff7,#ff2e9a);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 .link{text-align:center;margin-top:14px;font-size:14px}
 .link b{color:#7b2ff7;cursor:pointer}
 .hide{display:none}
-.postbox,.post{background:#fff;max-width:520px;margin:12px auto;padding:16px;border-radius:16px}
-.postbox textarea{width:100%;border:1px solid #ddd;border-radius:10px;padding:10px;min-height:70px}
-.like{border:none;background:#f0e6ff;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
-.head{max-width:520px;margin:16px auto;display:flex;justify-content:space-between;padding:0 6px}
-.head button{border:none;background:#fff;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
 </style>
 </head>
 <body>
 <div id="authPage">
-<div class="top"><h1>Zeez ✨</h1><p>Connect, Share, Vibe</p></div>
+<div class="top"><h1>Zeez ✨</h1><p>Connect, Share, Vibe 🌈</p></div>
 <div class="card">
 <h2 id="title">Welcome Back</h2>
 <p class="sub" id="subtitle">Log in to continue to Zeez</p>
@@ -41,87 +37,169 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:6p
 <p class="link" id="switchText">Don't have an account? <b onclick="switchMode()">Create Account</b></p>
 <p id="msg" style="text-align:center;color:red;margin-top:10px;font-size:13px"></p>
 </div>
-</div>
+<style>
+.nav{max-width:540px;margin:14px auto;display:flex;gap:8px;padding:0 10px}
+.nav button{flex:1;border:none;background:#fff;padding:11px;border-radius:20px;font-weight:800;cursor:pointer}
+.nav button.active{background:#7b2ff7;color:#fff}
+.profileCard{background:#fff;max-width:540px;margin:12px auto;padding:18px;border-radius:20px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 25px rgba(0,0,0,.07)}
+.avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #ff2e9a;background:#eee}
+.avatarSmall{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#eee}
+.postbox,.post,.friend,.reel{background:#fff;max-width:540px;margin:12px auto;padding:16px;border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,.07)}
+.postbox textarea{width:100%;border:1.5px solid #eee;border-radius:12px;padding:11px;min-height:65px;font-size:15px}
+.like{border:none;background:#ffeef5;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:800}
+.followBtn{border:none;background:linear-gradient(135deg,#7b2ff7,#ff2e9a);color:#fff;padding:9px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.followBtn.done{background:#ddd;color:#333}
+.reel video,.reel img{width:100%;border-radius:16px;max-height:420px;object-fit:cover;background:#000}
+</style>
 <div id="feedPage" class="hide">
-<div class="top"><h1>Zeez ✨</h1><p>Connect, Share, Vibe</p></div>
-<div class="head"><h3 id="welcomeUser">Hi 👋</h3><button onclick="logout()">Log Out</button></div>
-<div class="postbox"><textarea id="postText" placeholder="What's on your mind?"></textarea><button class="btn" onclick="addPost()" style="margin-top:10px">Post ✨</button></div>
+<div class="top"><h1>Zeez ✨</h1><p id="welcomeUser">Hi 👋</p></div>
+<div class="nav">
+<button id="btnFeed" class="active" onclick="showTab('feed')">🏠 Feed</button>
+<button id="btnFriends" onclick="showTab('friends')">👥 Friends</button>
+<button id="btnReels" onclick="showTab('reels')">🎬 Reels</button>
+<button onclick="logout()">🚪 Out</button>
+</div>
+<div class="profileCard">
+<img id="myPic" class="avatar" src="https://via.placeholder.com/70">
+<div style="flex:1"><b id="myName">Your Name</b><br><small id="myEmail" style="color:#888">email</small><br><label style="color:#7b2ff7;cursor:pointer;font-size:13px">📷 Change Profile Picture<input type="file" id="picInput" accept="image/*" style="display:none" onchange="changePic(event)"></label></div>
+</div>
+<div id="tabFeed">
+<div class="postbox">
+<textarea id="postText" placeholder="What's on your mind? ✨"></textarea>
+<input type="file" id="postPic" accept="image/*" style="margin-top:10px">
+<button class="btn" onclick="addPost()" style="margin-top:10px">Post ✨</button>
+</div>
 <div id="posts"></div>
+</div>
+<div id="tabFriends" class="hide">
+<div class="postbox"><h3>👥 People on Zeez</h3><p style="color:#777;font-size:13px">Add friends to see their vibes!</p></div>
+<div id="friendsList"></div>
+</div>
+<div id="tabReels" class="hide">
+<div class="postbox">
+<h3>🎬 Make a Reel</h3>
+<input type="file" id="reelFile" accept="video/*,image/*" style="margin-top:10px">
+<input id="reelCaption" placeholder="Reel caption... ✨" style="margin-top:10px">
+<button class="btn" onclick="addReel()" style="margin-top:10px">Share Reel 🎬</button>
+</div>
+<div id="reelsList"></div>
+</div>
 </div>
 <script>
 let isSignup=false;
 let currentUser=null;
+let myPicUrl="https://via.placeholder.com/70";
 function togglePass(){
 let p=document.getElementById("password");
 p.type=p.type==="password"?"text":"password";
 }
 function switchMode(){
-isSignup=!isSignup;
-document.getElementById("title").innerText=isSignup?"Create Account":"Welcome Back";
-document.getElementById("subtitle").innerText=isSignup?"Join Zeez today":"Log in to continue to Zeez";
-document.getElementById("mainBtn").innerText=isSignup?"Create Account":"Log In";
-document.getElementById("nameBox").classList.toggle("hide",!isSignup);
-document.getElementById("switchText").innerHTML=isSignup?'Already have an account? <b onclick="switchMode()">Log In</b>':'Don\'t have an account? <b onclick="switchMode()">Create Account</b>';
-document.getElementById("msg").innerText="";
-}
-function handleAuth(){
-let email=document.getElementById("email").value.trim();
+  function handleAuth(){
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
 let pass=document.getElementById("password").value;
-let name=document.getElementById("name").value.trim();
 let msg=document.getElementById("msg");
-if(!email||!pass){msg.innerText="Please fill email and password";return;}
-let users=JSON.parse(localStorage.getItem("zeez_users")||"{}");
+if(!email||!pass){msg.innerText="Fill email and password!";return;}
+let users=JSON.parse(localStorage.getItem("zeez_users")||"[]");
 if(isSignup){
-if(!name){msg.innerText="Please enter your name";return;}
-if(users[email]){msg.innerText="Account already exists, please Log In";return;}
-users[email]={name:name,pass:pass};
+if(!name){msg.innerText="Enter your name!";return;}
+if(users.find(u=>u.email===email)){msg.innerText="Account already exists! Log in.";return;}
+users.push({name:name,email:email,pass:pass,pic:myPicUrl});
 localStorage.setItem("zeez_users",JSON.stringify(users));
-msg.style.color="green";msg.innerText="Account created! Now Log In";
-switchMode();
+msg.style.color="green";msg.innerText="Account created! Now Log In ✨";
+switchMode();return;
 }else{
-if(!users[email]||users[email].pass!==pass){msg.innerText="Wrong email or password. Try Create Account first.";return;}
-currentUser=users[email];
-localStorage.setItem("zeez_current",email);
+let u=users.find(u=>u.email===email&&u.pass===pass);
+if(!u){msg.innerText="Wrong email or password!";return;}
+currentUser=u;myPicUrl=u.pic||myPicUrl;
+localStorage.setItem("zeez_current",JSON.stringify(u));
 showFeed();
-}
-}
+}}
 function showFeed(){
 document.getElementById("authPage").classList.add("hide");
 document.getElementById("feedPage").classList.remove("hide");
-let email=localStorage.getItem("zeez_current");
-let users=JSON.parse(localStorage.getItem("zeez_users")||"{}");
-currentUser=users[email];
-document.getElementById("welcomeUser").innerText="Hi "+(currentUser?currentUser.name:"")+" 👋";
-renderPosts();
+document.getElementById("myName").innerText=currentUser.name;
+document.getElementById("myEmail").innerText=currentUser.email;
+document.getElementById("myPic").src=currentUser.pic||myPicUrl;
+document.getElementById("welcomeUser").innerText="Hi "+currentUser.name+" 👋";
+renderPosts();renderFriends();renderReels();
 }
 function logout(){
 localStorage.removeItem("zeez_current");
-document.getElementById("feedPage").classList.add("hide");
-document.getElementById("authPage").classList.remove("hide");
+location.reload();
+}
+function showTab(t){
+["feed","friends","reels"].forEach(x=>{
+document.getElementById("tab"+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle("hide",x!==t);
+});
+document.getElementById("btnFeed").classList.toggle("active",t==="feed");
+document.getElementById("btnFriends").classList.toggle("active",t==="friends");
+document.getElementById("btnReels").classList.toggle("active",t==="reels");
+  }
+  function changePic(e){
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();
+r.onload=function(){myPicUrl=r.result;
+document.getElementById("myPic").src=myPicUrl;
+if(currentUser){currentUser.pic=myPicUrl;
+localStorage.setItem("zeez_current",JSON.stringify(currentUser));
+let users=JSON.parse(localStorage.getItem("zeez_users")||"[]");
+let i=users.findIndex(u=>u.email===currentUser.email);
+if(i>=0){users[i].pic=myPicUrl;localStorage.setItem("zeez_users",JSON.stringify(users));}}
+renderPosts();};
+r.readAsDataURL(f);
 }
 function addPost(){
-let t=document.getElementById("postText").value.trim();
-if(!t)return;
+let t=document.getElementById("postText").value;
+let f=document.getElementById("postPic").files[0];
+if(!t&&!f)return alert("Write something or add photo!");
 let posts=JSON.parse(localStorage.getItem("zeez_posts")||"[]");
-posts.unshift({name:currentUser?currentUser.name:"User",text:t,likes:0});
+function save(img){
+posts.unshift({user:currentUser.name,pic:currentUser.pic||myPicUrl,text:t,img:img||"",likes:0,comments:[],time:new Date().toLocaleString()});
 localStorage.setItem("zeez_posts",JSON.stringify(posts));
-document.getElementById("postText").value="";
-renderPosts();
+document.getElementById("postText").value="";renderPosts();
 }
-function likePost(i){
-let posts=JSON.parse(localStorage.getItem("zeez_posts")||"[]");
-posts[i].likes++;
-localStorage.setItem("zeez_posts",JSON.stringify(posts));
-renderPosts();
+if(f){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(f);}else save("");
 }
 function renderPosts(){
 let posts=JSON.parse(localStorage.getItem("zeez_posts")||"[]");
-if(posts.length===0){
-posts=[{name:"Zeez Team",text:"Welcome to Zeez! Share your first vibe!",likes:12}];
-localStorage.setItem("zeez_posts",JSON.stringify(posts));
+let html="";
+if(posts.length===0)html='<div class="postbox"><p style="text-align:center">No posts yet. Be the first to vibe! ✨</p></div>';
+posts.forEach((p,i)=>{
+html+='<div class="post"><div style="display:flex;gap:10px;align-items:center"><img class="avatarSmall" src="'+(p.pic||"https://via.placeholder.com/70")+'"><div><b>'+p.user+'</b><br><small style="color:#888">'+p.time+'</small></div></div><p style="margin:12px 0">'+p.text+'</p>'+(p.img?'<img src="'+p.img+'" style="width:100%;border-radius:14px">':"");
+html+='<div style="display:flex;gap:8px;margin-top:12px"><button class="like" onclick="likePost('+i+')">❤️ '+p.likes+'</button><button class="like" onclick="focusComment('+i+')">💬 '+p.comments.length+'</button></div>';
+html+='<div id="comments'+i+'" style="margin-top:10px">'+p.comments.map(c=>'<p style="background:#f8f8f8;padding:8px;border-radius:10px;margin-top:6px;font-size:14px"><b>'+c.user+':</b> '+c.text+'</p>').join("")+'</div>';
+html+='<div style="display:flex;gap:6px;margin-top:8px"><input id="cinput'+i+'" placeholder="Add a comment..." style="margin:0"><button class="like" onclick="addComment('+i+')">Send</button></div></div>';
+});
+document.getElementById("posts").innerHTML=html;
 }
-document.getElementById("posts").innerHTML=posts.map((p,i)=>'<div class="post"><b>'+p.name+'</b><p>'+p.text+'</p><button class="like" onclick="likePost('+i+')">❤️ '+p.likes+'</button></div>').join("");
+function likePost(i){
+let posts=JSON.parse(localStorage.getItem("zeez_posts")||"[]");
+posts[i].likes++;localStorage.setItem("zeez_posts",JSON.stringify(posts));renderPosts();
+  }
+  function addComment(i){
+let inp=document.getElementById("cinput"+i);
+if(!inp.value)return;
+let posts=JSON.parse(localStorage.getItem("zeez_posts")||"[]");
+posts[i].comments.push({user:currentUser.name,text:inp.value});
+localStorage.setItem("zeez_posts",JSON.stringify(posts));renderPosts();
 }
+function focusComment(i){
+let el=document.getElementById("cinput"+i);
+if(el)el.focus();
+}
+function renderFriends(){
+let users=JSON.parse(localStorage.getItem("zeez_users")||"[]");
+let following=JSON.parse(localStorage.getItem("zeez_following_"+(currentUser?currentUser.email:""))||"[]");
+let html="";
+users.forEach(u=>{
+if(!currentUser||u.email===currentUser.email)return;
+let isF=following.includes(u.email);
+html+='<div class="friend" style="display:flex;gap:12px;align-items:center"><img class="avatarSmall" src="'+(u.pic||"https://via.placeholder.com/70")+'"><div style="flex:1"><b>'+u.name+'</b><br><small style="color:#888">'+u.email+'</small></div><button class="followBtn '+(isF?"done":"")+'" onclick="toggleFollow(\''+u.email+'\')">'+(isF?"✓ Friends":"➕ Add Friend")+'</button></div>';
+});
+if(!html)html='
+  let saved=localStorage.getItem("zeez_current");
+if(saved){currentUser=JSON.parse(saved);myPicUrl=currentUser.pic||myPicUrl;showFeed();}
 </script>
 </body>
 </html>
