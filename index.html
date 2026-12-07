@@ -1,280 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zeez - Connect With The World</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeez - Connect, Share, Vibe</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:'Segoe UI',sans-serif;background:#0a0a12;color:#fff;margin:0;padding:0;padding-bottom:90px;overflow-x:hidden;transition:.3s}
-body.light{background:#f2f2f7;color:#111}
-body.light .card, body.light .nav, body.light .chatInput{ background:#fff;color:#111;border-color:#ddd }
-body.light input{ background:#eee;color:#111;border-color:#ddd }
-body.light .msg.theirs{ background:#eee;color:#111 }
-.top{background:linear-gradient(90deg,#ff2d55,#ff9500,#a259ff);padding:18px 16px 22px;position:sticky;top:0;z-index:10;border-radius:0 0 24px 24px;display:flex;justify-content:space-between;align-items:center}
-.top h1{margin:0;font-size:32px;letter-spacing:2px}
-.themeBtn{background:rgba(255,255,255,.25);border:none;color:#fff;padding:10px 14px;border-radius:30px;font-size:18px;cursor:pointer}
-input{width:100%;padding:14px;margin:8px 0;border-radius:16px;border:1px solid #2a2a3a;background:#1a1a28;color:#fff;outline:none}
-.btn{width:100%;padding:14px;margin:6px 0;border-radius:16px;border:none;background:linear-gradient(90deg,#ff2d55,#ff9500);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
-.btn:active{transform:scale(.97)}
-.btn2{background:linear-gradient(90deg,#a259ff,#5e5ce6)}
-.card{background:#1c1c2e;padding:16px;border-radius:20px;margin:12px 16px;border:1px solid #2a2a3a}
-.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(45deg,#ff2d55,#ff9500);display:inline-flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.like{border:none;background:#262638;color:#fff;padding:8px 14px;border-radius:20px;margin-top:10px}
-.like.liked{background:#ff2d55}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#141422;display:flex;padding:12px;border-top:1px solid #2a2a3a;z-index:20}
-.nav button{background:none;border:none;color:#aaa;font-size:14px;flex:1;cursor:pointer}
-.nav button.active{color:#fff;font-weight:800}
-body.light .nav button{color:#888} body.light .nav button.active{color:#ff2d55}
-.page{display:none}.page.show{display:block}
-.reel{margin:12px 16px;border-radius:22px;overflow:hidden;background:#111}
-.reel video{width:100%;height:440px;object-fit:cover;display:block}
-.reel p{padding:12px;margin:0;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;padding:3px}
-.grid img{width:100%;height:130px;object-fit:cover;border-radius:8px}
-.badge{background:#ff2d55;padding:3px 8px;border-radius:20px;font-size:11px;color:#fff}
-.chatBox{padding:0 16px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:80%;padding:10px 14px;border-radius:18px;font-size:15px;word-break:break-word}
-.msg b{font-size:11px;display:block;opacity:.7}
-.msg.mine{background:linear-gradient(90deg,#ff2d55,#ff9500);align-self:flex-end;color:#fff}
-.msg.theirs{background:#262638;align-self:flex-start}
-.chatInput{position:fixed;bottom:62px;left:0;right:0;background:#141422;padding:10px;display:flex;gap:8px;border-top:1px solid #2a2a3a;z-index:15}
-.chatInput input{margin:0;flex:1}
-.chatInput button{width:70px;margin:0;padding:12px}
-
-/* LOGIN */
-.authWrap{min-height:100vh;background:linear-gradient(160deg,#ff2d55,#ff9500,#a259ff,#5e5ce6,#0a0a12);background-size:400% 400%;animation:gradMove 8s ease infinite;position:relative;overflow:hidden;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-@keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);animation:float 6s ease-in-out infinite}
-.b1{width:80px;height:80px;top:10%;left:8%}.b2{width:50px;height:50px;top:70%;right:10%;animation-delay:1s}.b3{width:110px;height:110px;bottom:10%;left:15%;animation-delay:2s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
-.logoBig{font-size:58px;font-weight:900;letter-spacing:3px;text-align:center;margin:5px 0;text-shadow:0 10px 30px rgba(0,0,0,.4);animation:bounce 2s infinite;color:#fff}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.tagline{text-align:center;opacity:.95;font-size:15px;margin-bottom:18px;color:#fff}
-.glass{background:rgba(255,255,255,.15);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.3);border-radius:26px;padding:22px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:slideUp .6s ease;color:#fff}
-@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-.glass input{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);color:#fff}
-.glass input::placeholder{color:rgba(255,255,255,.7)}
-.passWrap{position:relative}.eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px}
-.linkRow{display:flex;justify-content:space-between;font-size:13px;margin:6px 2px}
-.linkRow a{color:#fff;font-weight:700;text-decoration:underline;cursor:pointer}
-.divider{display:flex;align-items:center;gap:10px;margin:14px 0;opacity:.8;font-size:12px}
-.divider:before,.divider:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.4)}
-.socialBtn{background:#fff;color:#111;border:none;width:100%;padding:12px;border-radius:16px;font-weight:800;margin-top:6px;cursor:pointer}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:30px;font-weight:700;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center;max-width:90%}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.modalBox{background:#1c1c2e;width:100%;max-width:360px;padding:22px;border-radius:22px;text-align:center;animation:slideUp .3s ease}
-
-/* PROFILE */
-.profileHeader{text-align:center;padding:20px 16px}
-.bigAvatar{width:110px;height:110px;border-radius:50%;margin:0 auto;background:linear-gradient(45deg,#ff2d55,#ff9500);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;overflow:hidden;border:4px solid #ff2d55;position:relative;cursor:pointer}
-.bigAvatar img{width:100%;height:100%;object-fit:cover}
-.camBadge{position:absolute;bottom:2px;right:2px;background:#fff;color:#111;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
-.stats{display:flex;justify-content:center;gap:24px;margin:14px 0}
-.stats div{text-align:center}.stats b{display:block;font-size:18px}.stats span{font-size:12px;opacity:.7}
-.editBtn{background:transparent;border:1px solid #ff2d55;color:#ff2d55;padding:8px 20px;border-radius:20px;font-weight:700;cursor:pointer;margin:4px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0e6ff;min-height:100vh}
+.top{background:linear-gradient(135deg,#7b2ff7,#a855f7);color:#fff;text-align:center;padding:28px 16px 20px;border-radius:0 0 28px 28px}
+.top h1{font-size:42px}
+.card{background:#fff;max-width:420px;margin:-10px auto 20px;padding:24px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.card h2{text-align:center;font-size:24px}
+.sub{text-align:center;color:#666;margin:6px 0 18px;font-size:14px}
+label{font-size:13px;font-weight:bold}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:6px 0 14px;font-size:15px}
+.pass{position:relative}
+.pass button{position:absolute;right:10px;top:15px;border:none;background:none;font-size:18px;cursor:pointer}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#7b2ff7,#a855f7);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.link{text-align:center;margin-top:14px;font-size:14px}
+.link b{color:#7b2ff7;cursor:pointer}
+.hide{display:none}
+.postbox,.post{background:#fff;max-width:520px;margin:12px auto;padding:16px;border-radius:16px}
+.postbox textarea{width:100%;border:1px solid #ddd;border-radius:10px;padding:10px;min-height:70px}
+.like{border:none;background:#f0e6ff;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+.head{max-width:520px;margin:16px auto;display:flex;justify-content:space-between;padding:0 6px}
+.head button{border:none;background:#fff;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
 </style>
 </head>
 <body>
-
-<!-- LOGIN -->
-<div id="authBox" class="authWrap">
-  <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
-  <div class="logoBig">ZEEZ 🔥</div>
-  <p class="tagline">Where Lagos Vibes Live ✨<br>Connect With The World 🌍</p>
-  <div class="glass">
-    <h2 style="text-align:center;margin:0 0 5px">Welcome Back 👋</h2>
-    <p style="text-align:center;opacity:.8;font-size:13px;margin:0 0 12px">Login or create your account</p>
-    <div id="nameField" style="display:none"><input id="name" placeholder="👤 Full Name"></div>
-    <input id="email" placeholder="✉️ Email">
-    <div class="passWrap"><input id="pass" type="password" placeholder="🔒 Password"><span class="eye" onclick="togglePass()">👁️</span></div>
-    <div class="linkRow"><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" checked style="width:auto;margin:0"> Remember me</label><a onclick="openForgot()">Forgot Password?</a></div>
-    <button class="btn" onclick="login()">🚀 Log In</button>
-    <button class="btn btn2" onclick="signup()">✨ Create Account - Sign Up</button>
-    <div class="divider">OR CONTINUE WITH</div>
-    <button class="socialBtn" onclick="showToast('Google Login coming soon! 🔥')">🟢 Continue with Google</button>
-  </div>
-  <p style="font-size:12px;opacity:.8;margin-top:14px;color:#fff">🔥 10,000+ Lagos youth already on Zeez</p>
+<div id="authPage">
+<div class="top"><h1>Zeez ✨</h1><p>Connect, Share, Vibe</p></div>
+<div class="card">
+<h2 id="title">Welcome Back</h2>
+<p class="sub" id="subtitle">Log in to continue to Zeez</p>
+<div id="nameBox" class="hide"><label>Full Name</label><input id="name" placeholder="Your name"></div>
+<label>Email</label><input id="email" type="email" placeholder="you@example.com">
+<label>Password</label>
+<div class="pass"><input id="password" type="password" placeholder="Enter password"><button type="button" onclick="togglePass()">👁️</button></div>
+<button class="btn" onclick="handleAuth()" id="mainBtn">Log In</button>
+<p class="link" id="switchText">Don't have an account? <b onclick="switchMode()">Create Account</b></p>
+<p id="msg" style="text-align:center;color:red;margin-top:10px;font-size:13px"></p>
 </div>
-
-<div id="toast" class="toast"></div>
-
-<div id="forgotModal" class="modal"><div class="modalBox"><div style="font-size:40px">🔑</div><h2>Forgot Password?</h2><p style="opacity:.8;font-size:14px">Enter your email for reset code</p><input id="forgotEmail" placeholder="✉️ Enter your email"><button class="btn" onclick="sendReset()">Send Reset Code 📩</button><button class="btn btn2" onclick="closeForgot()">Back to Login</button><div id="resetResult" style="display:none;margin-top:12px;background:#2a2a3a;padding:12px;border-radius:12px"><p style="font-size:13px">Your reset code is:</p><h2 id="resetCode" style="letter-spacing:5px;color:#ff9500;margin:5px"></h2><input id="newPass" type="password" placeholder="🔒 Enter New Password"><button class="btn" onclick="confirmReset()">Reset Password ✅</button></div></div></div>
-
-<!-- APP -->
-<div id="appBox" style="display:none">
-<div class="top"><div><h1>ZEEZ 🔥</h1><p style="margin:0;font-size:13px">Where Lagos Vibes Live ✨</p></div><button class="themeBtn" onclick="toggleTheme()" id="themeBtn">🌙</button></div>
-<p id="user" style="padding:0 16px"></p>
-
-<div id="page-home" class="page show">
-<div style="padding:0 16px"><input id="postText" placeholder="✨ What's happening?"><button class="btn" onclick="post()">Post to Zeez 🚀</button></div>
-<div id="feed"></div>
 </div>
-
-<div id="page-reels" class="page"><h2 style="padding:0 16px">Reels 🎬</h2><div class="reel"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" controls loop playsinline></video><p><b>@zeez</b> 🔥 First Reel</p></div><div class="reel"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" controls loop playsinline></video><p><b>@azeez</b> 🛹 Skating in Lagos</p></div></div>
-
-<div id="page-explore" class="page"><h2 style="padding:0 16px">Explore 🔍</h2><div style="padding:0 16px"><input placeholder="🔍 Search Zeez..."></div><div class="grid"><img src="https://picsum.photos/300/300?1"><img src="https://picsum.photos/300/300?2"><img src="https://picsum.photos/300/300?3"><img src="https://picsum.photos/300/300?4"><img src="https://picsum.photos/300/300?5"><img src="https://picsum.photos/300/300?6"><img src="https://picsum.photos/300/300?7"><img src="https://picsum.photos/300/300?8"><img src="https://picsum.photos/300/300?9"></div></div>
-
-<div id="page-chat" class="page"><h2 style="padding:0 16px">Chat 💬</h2><div id="chatBox" class="chatBox"></div><div style="height:70px"></div></div>
-
-<!-- PROFILE PAGE -->
-<div id="page-profile" class="page">
-  <div class="profileHeader">
-    <div class="bigAvatar" onclick="document.getElementById('picInput').click()">
-      <span id="bigAvatarLetter">Z</span>
-      <img id="bigAvatarImg" style="display:none">
-      <div class="camBadge">📷</div>
-    </div>
-    <input type="file" id="picInput" accept="image/*" style="display:none" onchange="uploadPic(event)">
-    <h2 id="profileName" style="margin:10px 0 2px">Zeez User</h2>
-    <p id="profileEmail" style="opacity:.7;margin:0;font-size:13px">@zeezuser</p>
-    <p id="profileBio" style="margin:10px 0">🔥 Lagos Vibes | Zeez Creator ✨ Living my best life in Lagos 🌍</p>
-    <div class="stats">
-      <div><b id="statPosts">0</b><span>Posts</span></div>
-      <div><b>1.2K</b><span>Followers</span></div>
-      <div><b>850</b><span>Following</span></div>
-    </div>
-    <button class="editBtn" onclick="editProfile()">✏️ Edit Profile</button>
-    <button class="editBtn" onclick="document.getElementById('picInput').click()">🖼️ Change Picture</button>
-    <div id="editBox" style="display:none;margin-top:12px;text-align:left">
-      <input id="editName" placeholder="Your Name">
-      <input id="editBio" placeholder="Your Bio... e.g. Lagos Vibes 🔥">
-      <button class="btn" onclick="saveProfile()">Save Profile ✅</button>
-    </div>
-    <button class="btn btn2" onclick="logout()" style="margin-top:10px">Log Out</button>
-  </div>
-  <h3 style="padding:0 16px">My Posts 📝</h3>
-  <div id="myPosts"></div>
+<div id="feedPage" class="hide">
+<div class="top"><h1>Zeez ✨</h1><p>Connect, Share, Vibe</p></div>
+<div class="head"><h3 id="welcomeUser">Hi 👋</h3><button onclick="logout()">Log Out</button></div>
+<div class="postbox"><textarea id="postText" placeholder="What's on your mind?"></textarea><button class="btn" onclick="addPost()" style="margin-top:10px">Post ✨</button></div>
+<div id="posts"></div>
 </div>
-
-<div class="nav">
-  <button id="btn-home" class="active" onclick="showPage('home')"><span>🏠 Home</span></button>
-  <button id="btn-reels" onclick="showPage('reels')"><span>🎬 Reels</span></button>
-  <button id="btn-explore" onclick="showPage('explore')"><span>🔍 Explore</span></button>
-  <button id="btn-chat" onclick="showPage('chat')"><span>💬 Chat</span></button>
-  <button id="btn-profile" onclick="showPage('profile')"><span>👤 Profile</span></button>
-</div>
-<div id="chatBar" class="chatInput" style="display:none"><input id="chatText" placeholder="Type a message..."><button class="btn" onclick="sendMsg()">Send</button></div>
-</div>
-
 <script>
-let posts = JSON.parse(localStorage.getItem('zeez_posts')||'[]');
-let chats = JSON.parse(localStorage.getItem('zeez_chats')||'[]');
-let currentUser = localStorage.getItem('zeez_current')||'';
-let currentEmail = localStorage.getItem('zeez_current_email')||'';
-let resetCodeGen='';
-
-function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
-function togglePass(){ let p=document.getElementById('pass'); p.type=p.type=='password'?'text':'password'; }
-function openForgot(){ document.getElementById('forgotModal').style.display='flex'; }
-function closeForgot(){ document.getElementById('forgotModal').style.display='none'; document.getElementById('resetResult').style.display='none'; }
-function sendReset(){
-  let email=document.getElementById('forgotEmail').value.trim();
-  if(!email){ showToast('Enter email first'); return; }
-  let users=JSON.parse(localStorage.getItem('zeez_users')||'{}');
-  if(!users[email]){ showToast('No account found. Sign Up first!'); return; }
-  resetCodeGen=Math.floor(1000+Math.random()*9000).toString();
-  document.getElementById('resetCode').innerText=resetCodeGen;
-  document.getElementById('resetResult').style.display='block';
-  showToast('Reset code sent! 📩');
+let isSignup=false;
+let currentUser=null;
+function togglePass(){
+let p=document.getElementById("password");
+p.type=p.type==="password"?"text":"password";
 }
-function confirmReset(){
-  let email=document.getElementById('forgotEmail').value.trim();
-  let np=document.getElementById('newPass').value.trim();
-  if(!np){ showToast('Enter new password'); return; }
-  let users=JSON.parse(localStorage.getItem('zeez_users')||'{}');
-  users[email].pass=np; localStorage.setItem('zeez_users',JSON.stringify(users));
-  showToast('Password reset! Now Log In ✅'); closeForgot();
+function switchMode(){
+isSignup=!isSignup;
+document.getElementById("title").innerText=isSignup?"Create Account":"Welcome Back";
+document.getElementById("subtitle").innerText=isSignup?"Join Zeez today":"Log in to continue to Zeez";
+document.getElementById("mainBtn").innerText=isSignup?"Create Account":"Log In";
+document.getElementById("nameBox").classList.toggle("hide",!isSignup);
+document.getElementById("switchText").innerHTML=isSignup?'Already have an account? <b onclick="switchMode()">Log In</b>':'Don\'t have an account? <b onclick="switchMode()">Create Account</b>';
+document.getElementById("msg").innerText="";
 }
-
-// THEME
-function toggleTheme(){
-  document.body.classList.toggle('light');
-  let isLight=document.body.classList.contains('light');
-  document.getElementById('themeBtn').innerText=isLight?'☀️':'🌙';
-  localStorage.setItem('zeez_theme',isLight?'light':'dark');
+function handleAuth(){
+let email=document.getElementById("email").value.trim();
+let pass=document.getElementById("password").value;
+let name=document.getElementById("name").value.trim();
+let msg=document.getElementById("msg");
+if(!email||!pass){msg.innerText="Please fill email and password";return;}
+let users=JSON.parse(localStorage.getItem("zeez_users")||"{}");
+if(isSignup){
+if(!name){msg.innerText="Please enter your name";return;}
+if(users[email]){msg.innerText="Account already exists, please Log In";return;}
+users[email]={name:name,pass:pass};
+localStorage.setItem("zeez_users",JSON.stringify(users));
+msg.style.color="green";msg.innerText="Account created! Now Log In";
+switchMode();
+}else{
+if(!users[email]||users[email].pass!==pass){msg.innerText="Wrong email or password. Try Create Account first.";return;}
+currentUser=users[email];
+localStorage.setItem("zeez_current",email);
+showFeed();
 }
-if(localStorage.getItem('zeez_theme')=='light'){ document.body.classList.add('light'); }
-
-// PROFILE PICTURE
-function uploadPic(e){
-  let file=e.target.files[0]; if(!file) return;
-  let reader=new FileReader();
-  reader.onload=function(ev){
-    localStorage.setItem('zeez_pic_'+currentEmail, ev.target.result);
-    localStorage.setItem('zeez_pic', ev.target.result);
-    updateAvatar(); showToast('Profile picture updated! 📸');
-  };
-  reader.readAsDataURL(file);
 }
-function updateAvatar(){
-  let pic=localStorage.getItem('zeez_pic_'+currentEmail) || localStorage.getItem('zeez_pic');
-  let img=document.getElementById('bigAvatarImg');
-  let letter=document.getElementById('bigAvatarLetter');
-  if(pic){ img.src=pic; img.style.display='block'; letter.style.display='none'; }
-  else{ img.style.display='none'; letter.style.display='block'; letter.innerText=(currentUser||'Z').charAt(0).toUpperCase(); }
+function showFeed(){
+document.getElementById("authPage").classList.add("hide");
+document.getElementById("feedPage").classList.remove("hide");
+let email=localStorage.getItem("zeez_current");
+let users=JSON.parse(localStorage.getItem("zeez_users")||"{}");
+currentUser=users[email];
+document.getElementById("welcomeUser").innerText="Hi "+(currentUser?currentUser.name:"")+" 👋";
+renderPosts();
 }
-function editProfile(){
-  let box=document.getElementById('editBox'); box.style.display=box.style.display=='none'?'block':'none';
-  document.getElementById('editName').value=currentUser;
-  document.getElementById('editBio').value=document.getElementById('profileBio').innerText;
+function logout(){
+localStorage.removeItem("zeez_current");
+document.getElementById("feedPage").classList.add("hide");
+document.getElementById("authPage").classList.remove("hide");
 }
-function saveProfile(){
-  let nn=document.getElementById('editName').value.trim();
-  let bb=document.getElementById('editBio').value.trim();
-  if(nn){ currentUser=nn; localStorage.setItem('zeez_current',nn); }
-  if(bb) document.getElementById('profileBio').innerText=bb;
-  localStorage.setItem('zeez_bio_'+currentEmail, bb);
-  document.getElementById('editBox').style.display='none';
-  renderProfile(); showToast('Profile saved! ✅');
+function addPost(){
+let t=document.getElementById("postText").value.trim();
+if(!t)return;
+let posts=JSON.parse(localStorage.getItem("zeez_posts")||"[]");
+posts.unshift({name:currentUser?currentUser.name:"User",text:t,likes:0});
+localStorage.setItem("zeez_posts",JSON.stringify(posts));
+document.getElementById("postText").value="";
+renderPosts();
 }
-function renderProfile(){
-  document.getElementById('profileName').innerText=currentUser||'Zeez User';
-  document.getElementById('profileEmail').innerText='@'+(currentUser||'zeezuser').toLowerCase().replace(/\s/g,'')+' • '+currentEmail;
-  let savedBio=localStorage.getItem('zeez_bio_'+currentEmail);
-  if(savedBio) document.getElementById('profileBio').innerText=savedBio;
-  let my=posts.filter(p=>p.user==currentUser);
-  document.getElementById('statPosts').innerText=my.length;
-  document.getElementById('myPosts').innerHTML = my.length==0 ? '<div class="card">No posts yet. Post something! 🔥</div>' : my.map(p=>'<div class="card"><p>'+p.text+'</p><small>❤️ '+p.likes+' likes</small></div>').join('');
-  updateAvatar();
+function likePost(i){
+let posts=JSON.parse(localStorage.getItem("zeez_posts")||"[]");
+posts[i].likes++;
+localStorage.setItem("zeez_posts",JSON.stringify(posts));
+renderPosts();
 }
-
-function signup(){
-  let name=document.getElementById('name').value.trim();
-  if(!name){ document.getElementById('nameField').style.display='block'; showToast('Enter Full Name first 👤'); return; }
-  let email=document.getElementById('email').value.trim();
-  let pass=document.getElementById('pass').value.trim();
-  if(!email||!pass){ showToast('Fill Email + Password'); return; }
-  let users=JSON.parse(localStorage.getItem('zeez_users')||'{}');
-  if(users[email]){ showToast('Account exists! Log In'); return; }
-  users[email]={name:name,pass:pass}; localStorage.setItem('zeez_users',JSON.stringify(users));
-  localStorage.setItem('zeez_current',name); localStorage.setItem('zeez_current_email',email); currentUser=name; currentEmail=email;
-  showToast('Welcome to Zeez, '+name+'! 🎉'); setTimeout(()=>enterApp(name),800);
+function renderPosts(){
+let posts=JSON.parse(localStorage.getItem("zeez_posts")||"[]");
+if(posts.length===0){
+posts=[{name:"Zeez Team",text:"Welcome to Zeez! Share your first vibe!",likes:12}];
+localStorage.setItem("zeez_posts",JSON.stringify(posts));
 }
-function login(){
-  let email=document.getElementById('email').value.trim();
-  let pass=document.getElementById('pass').value.trim();
-  if(!email||!pass){ showToast('Enter Email + Password'); return; }
-  let users=JSON.parse(localStorage.getItem('zeez_users')||'{}');
-  if(!users[email]){ showToast('No account. Tap Create Account!'); document.getElementById('nameField').style.display='block'; return; }
-  if(users[email].pass!==pass){ showToast('Wrong password! Tap Forgot Password?'); return; }
-  localStorage.setItem('zeez_current',users[email].name); localStorage.setItem('zeez_current_email',email); currentUser=users[email].name; currentEmail=email;
-  showToast('Welcome back, '+users[email].name+'! 🔥'); setTimeout(()=>enterApp(users[email].name),800);
+document.getElementById("posts").innerHTML=posts.map((p,i)=>'<div class="post"><b>'+p.name+'</b><p>'+p.text+'</p><button class="like" onclick="likePost('+i+')">❤️ '+p.likes+'</button></div>').join("");
 }
-function enterApp(name){
-  document.getElementById('authBox').style.display='none';
-  document.getElementById('appBox').style.display='block';
-  document.getElementById('user').innerHTML='👋 Hello, <b>'+name+'</b> • <span class="badge">Zeez User</span>';
-  if(localStorage.getItem('zeez_theme')=='light') document.getElementById('themeBtn').innerText='☀️';
-  renderFeed(); renderChat(); renderProfile();
-}
-function logout(){ localStorage.removeItem('zeez_current'); document.getElementById('appBox').style.display='none'; document.getElementById('authBox').style.display='flex'; }
-function post(){
-  let t=document.getElementById('postText').value.trim(); if(!t) return;
-  posts.unshift({user:currentUser||localStorage.getItem('zeez_current')||'Zeez User',text:t,likes:0});
-  localStorage.setItem('zeez_posts',JSON.stringify(posts)); document.getElementById('postText').value=''; renderFeed(); renderProfile();
-}
-function renderFeed(){
-  let feed=document.getElementById('feed');
-  let pic=localStorage.getItem('zeez_pic_'+currentEmail);
-  if(posts.lengt
+</script>
+</body>
+</html>
