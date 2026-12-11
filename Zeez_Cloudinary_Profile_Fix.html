@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeez — Your community, your connections</title>
+<style>
+:root{--blue:#168a45;--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--muted:#65676b;--line:#e4e6eb;--green:#42b72a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}
+.topbar{height:60px;background:var(--blue);color:white;display:flex;align-items:center;gap:14px;padding:0 18px;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px #0002}.logo{font-size:27px;font-weight:900;letter-spacing:-1px}.search{flex:1;max-width:470px}.search input{width:100%;border:0;border-radius:22px;padding:11px 16px;outline:0;background:#fff;color:#222}.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}.top-actions button{background:#ffffff24;color:#fff}.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#d9eee0;display:inline-flex;align-items:center;justify-content:center;color:#116b38;font-weight:800;flex-shrink:0}.layout{display:grid;grid-template-columns:240px minmax(0,680px) 280px;gap:22px;max-width:1240px;margin:20px auto;padding:0 16px}.sidebar,.rightbar{position:sticky;top:78px;height:calc(100vh - 95px);overflow:auto}.navitem{display:flex;align-items:center;gap:13px;padding:12px;border-radius:9px;font-weight:700;cursor:pointer}.navitem:hover,.navitem.active{background:#e3f0e6}.navicon{font-size:22px;width:28px;text-align:center}.card{background:var(--card);border-radius:10px;box-shadow:0 1px 2px #0001;margin-bottom:16px;padding:15px}.muted{color:var(--muted)}.section-title{font-weight:800;margin:8px 0 12px}.storyrow{display:flex;gap:10px;overflow:auto;padding:4px 1px 12px}.story{min-width:105px;height:155px;border-radius:12px;background:linear-gradient(150deg,#a9dfb8,#237a43);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:10px;cursor:pointer;overflow:hidden}.story.add{background:#fff;color:#333;border:1px solid var(--line);text-align:center;justify-content:center;align-items:center}.story .plus{background:var(--blue);border:3px solid white;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:23px}.create-head{display:flex;gap:10px;align-items:center}.create-head input{flex:1;border:0;border-radius:24px;background:var(--bg);padding:13px 16px;outline:0}.create-actions{display:flex;gap:8px;border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.create-actions button{flex:1;background:transparent;color:var(--muted)}.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.post-head{display:flex;gap:10px;align-items:center}.post-name{font-weight:800;cursor:pointer}.post-name:hover{text-decoration:underline}.post-time{font-size:12px;color:var(--muted);margin-top:4px}.post-text{white-space:pre-wrap;line-height:1.45;margin:14px 0}.post-image{width:100%;max-height:520px;object-fit:cover;border-radius:5px}.post-stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:10px 0;border-bottom:1px solid var(--line)}.post-buttons{display:flex;gap:5px;padding-top:6px}.post-buttons button{flex:1;background:transparent;color:var(--muted)}.post-buttons button:hover{background:var(--bg)}.comment-list{margin-top:10px}.comment{display:flex;gap:8px;margin:9px 0;align-items:flex-start}.bubble{background:var(--bg);border-radius:14px;padding:9px 12px;max-width:90%}.bubble b{display:block;font-size:13px;margin-bottom:3px}.comment-form{display:flex;gap:8px;margin-top:10px}.comment-form input{flex:1;min-width:0;border:0;border-radius:20px;background:var(--bg);padding:10px 13px}.mini-person{display:flex;align-items:center;gap:10px;margin:10px 0}.mini-person .details{flex:1;min-width:0}.mini-person small{display:block;color:var(--muted);margin-top:3px}.mini-person button{padding:7px 10px;background:#e4f5e9;color:var(--blue)}.rightbar .card{padding:14px}.birthday{line-height:1.4}.hidden{display:none!important}.auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;max-width:1000px;margin:auto;padding:30px}.brand-copy h1{font-size:58px;color:var(--blue);margin:0 0 8px}.brand-copy p{font-size:24px;line-height:1.35;margin:0}.auth-card{background:white;padding:22px;border-radius:12px;box-shadow:0 4px 18px #0002}.auth-card input,.auth-card select{width:100%;padding:14px;margin:7px 0;border:1px solid #ddd;border-radius:7px}.auth-card .login{width:100%;font-size:19px;margin-top:8px}.auth-card .create{width:100%;margin-top:12px}.auth-card hr{border:0;border-top:1px solid #ddd;margin:18px 0}.auth-error{color:#c62828;font-size:14px;min-height:18px;margin-top:8px}.modal-back{position:fixed;inset:0;background:#0008;z-index:30;display:grid;place-items:center;padding:16px}.modal{background:var(--card);width:min(460px,100%);max-height:90vh;overflow:auto;border-radius:12px;padding:20px;box-shadow:0 8px 30px #0004}.modal h2{margin:0 0 14px}.modal input,.modal textarea,.modal select{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;margin:6px 0;background:var(--card);color:var(--text)}.modal textarea{min-height:90px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.profile-cover{height:210px;background:linear-gradient(120deg,#8fd0a3,#155c32);border-radius:10px;overflow:hidden}.profile-cover img{width:100%;height:100%;object-fit:cover}.profile-info{display:flex;gap:15px;align-items:end;padding:0 18px 15px;margin-top:-42px}.profile-info .avatar{width:110px;height:110px;border:5px solid var(--card);font-size:28px}.profile-info h2{margin:0 0 5px}.profile-tabs{display:flex;gap:18px;border-top:1px solid var(--line);padding:14px 4px 0;font-weight:700;color:var(--muted)}.profile-tabs span{cursor:pointer}.chat-launch{position:fixed;right:20px;bottom:18px;z-index:15;background:var(--blue);color:white;border-radius:30px;box-shadow:0 3px 12px #0003}.chat-panel{position:fixed;right:20px;bottom:75px;width:320px;max-width:calc(100vw - 30px);height:390px;z-index:15;background:var(--card);border-radius:12px;box-shadow:0 4px 20px #0004;display:flex;flex-direction:column;overflow:hidden}.chat-title{padding:13px;background:var(--blue);color:white;font-weight:800;display:flex;justify-content:space-between}.chat-messages{flex:1;overflow:auto;padding:12px}.chat-msg{background:var(--bg);padding:9px 12px;border-radius:14px;margin:7px 0;max-width:85%;width:max-content}.chat-msg.mine{background:#d9f0df;margin-left:auto}.chat-send{display:flex;padding:9px;gap:7px;border-top:1px solid var(--line)}.chat-send input{flex:1;min-width:0;border:0;background:var(--bg);border-radius:20px;padding:10px}.empty{text-align:center;color:var(--muted);padding:25px 8px}.notice{background:#fff8d9;padding:10px 12px;border-radius:8px;color:#695600;font-size:13px;margin-top:12px}
+body.dark{--bg:#18191a;--card:#242526;--text:#e4e6eb;--muted:#b0b3b8;--line:#3e4042}body.dark .navitem:hover,body.dark .navitem.active{background:#3a3b3c}body.dark .create-head input,body.dark .bubble,body.dark .comment-form input,body.dark .chat-send input{background:#3a3b3c;color:#eee}body.dark .story.add{background:#242526;color:#eee;border-color:#444}body.dark .auth-card{background:#242526}body.dark .auth-card input{background:#3a3b3c;color:#fff;border-color:#555}
+@media(max-width:1000px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:650px){.topbar{padding:0 10px;gap:8px}.logo{font-size:23px}.topbar .search{max-width:none}.top-actions button{padding:8px}.layout{display:block;margin:10px auto;padding:0 9px}.sidebar{display:none}.rightbar{display:none}.auth-wrap{display:block;padding:28px 16px}.brand-copy{text-align:center;margin:25px 0}.brand-copy h1{font-size:48px}.brand-copy p{font-size:19px}.create-actions button{font-size:12px;padding:8px 3px}.profile-cover{height:150px}.profile-info{align-items:center;flex-wrap:wrap}.profile-info .avatar{width:85px;height:85px}.chat-panel{right:10px;bottom:70px}.chat-launch{right:12px;bottom:12px}}
+
+/* Zeez login-page polish */
+#authScreen{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 12% 18%,rgba(22,138,69,.12),transparent 28%),radial-gradient(circle at 88% 78%,rgba(66,183,42,.13),transparent 30%),linear-gradient(135deg,#f7fbf8 0%,#edf5ef 48%,#f8fbf8 100%)}
+#authScreen:before,#authScreen:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(1px);animation:zeezFloat 9s ease-in-out infinite}
+#authScreen:before{width:260px;height:260px;top:5%;left:-95px;background:radial-gradient(circle,rgba(22,138,69,.15),rgba(22,138,69,0))}
+#authScreen:after{width:330px;height:330px;right:-130px;bottom:2%;background:radial-gradient(circle,rgba(66,183,42,.16),rgba(66,183,42,0));animation-delay:-4s}
+#authScreen .brand-copy{animation:zeezRise .75s ease both}
+#authScreen .brand-copy h1{background:linear-gradient(100deg,#116b38,#168a45,#42b72a);background-size:180% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:zeezShine 5s linear infinite}
+#authScreen .auth-card{border:1px solid rgba(22,138,69,.10);box-shadow:0 18px 48px rgba(22,82,43,.12),0 3px 10px rgba(0,0,0,.035);animation:zeezCardIn .8s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s ease,box-shadow .25s ease}
+#authScreen .auth-card:focus-within{box-shadow:0 22px 55px rgba(22,82,43,.17),0 3px 10px rgba(0,0,0,.04)}
+#authScreen .auth-card input{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+#authScreen .auth-card input:focus{border-color:#168a45;box-shadow:0 0 0 4px rgba(22,138,69,.12);transform:translateY(-1px)}
+#authScreen .login,#authScreen .create{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+#authScreen .login:hover,#authScreen .create:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(17,107,56,.20);filter:brightness(1.04)}
+#authScreen .login:active,#authScreen .create:active{transform:translateY(0) scale(.99)}
+@keyframes zeezRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zeezCardIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes zeezFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-22px,0)}}
+@keyframes zeezShine{to{background-position:180% center}}
+@media(prefers-reduced-motion:reduce){#authScreen:before,#authScreen:after,#authScreen .brand-copy,#authScreen .brand-copy h1,#authScreen .auth-card{animation:none!important}#authScreen .login,#authScreen .create,#authScreen .auth-card input{transition:none!important}}
+@media(max-width:650px){#authScreen{background:radial-gradient(circle at 5% 12%,rgba(22,138,69,.12),transparent 28%),linear-gradient(145deg,#f7fbf8,#edf5ef)}#authScreen .brand-copy{margin-top:18px}#authScreen .auth-card{border-radius:18px}}
+
+
+.share-options{display:grid;gap:9px;margin-top:16px}
+.share-option{width:100%;text-align:left;padding:13px 14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px}
+.share-option:hover{border-color:#168a45;background:#e4f5e9}
+body.dark .share-option:hover{background:#244b32}
+
+
+.create-actions{flex-wrap:wrap}
+.feed-filter{display:flex;gap:8px;margin:12px 0}
+.feed-filter button{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:8px 16px}
+.feed-filter button.active{background:#e4f5e9;color:#116b38;border-color:#168a45}
+.video-post{position:relative;margin:12px 0;background:#111;border-radius:9px;overflow:hidden}
+.post-video{display:block;width:100%;max-height:620px;background:#111;object-fit:contain}
+.reel-tag{position:absolute;z-index:1;top:10px;left:10px;background:#168a45;color:#fff;padding:6px 10px;border-radius:18px;font-size:11px;font-weight:800;letter-spacing:.5px}
+@media(max-width:600px){.post-video{max-height:72vh}.create-actions button{flex:1;min-width:28%}}
+
+</style>
+</head>
+<body>
+<div id="authScreen" class="auth-wrap">
+  <div class="brand-copy"><h1>Zeez</h1><p>Share your moments. Connect with your community.</p></div>
+  <div class="auth-card">
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email address" required autocomplete="username">
+      <input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password">
+      <button class="primary login" type="submit">Log In</button>
+      <div id="authError" class="auth-error"></div>
+    </form>
+    <hr><button class="green create" id="openSignup">Create new account</button>
+    <p style="text-align:center;color:#65676b;font-size:12px;margin:16px 0 0">© 2026 Zeez. Your community, your connections.</p>
+  </div>
+</div>
+<div id="app" class="hidden">
+  <div class="notice" style="max-width:900px;margin:10px auto">Zeez sign-in and profile details sync with Firebase. Profile and cover images are stored in Cloudinary. Feed posts, chats, stories and other media are currently saved on this device only.</div>
+  <header class="topbar">
+    <div class="logo">Zeez</div>
+    <div class="search"><input id="searchInput" placeholder="Search Zeez"></div>
+    <div class="top-actions">
+      <button id="darkToggle" title="Toggle dark mode">☾</button>
+      <button id="notifBtn" title="Notifications">🔔 <span id="notifBadge"></span></button>
+      <button id="myProfileBtn" title="My profile"><span id="topAvatar" class="avatar">Z</span></button>
+      <button id="logoutBtn">Log Out</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="navitem active" data-page="home"><span class="navicon">🏠</span>Home</div>
+      <div class="navitem" data-page="friends"><span class="navicon">👥</span>Friends</div>
+      <div class="navitem" data-page="groups"><span class="navicon">👨‍👩‍👧‍👦</span>Groups</div>
+      <div class="navitem" data-page="marketplace"><span class="navicon">🛍️</span>Marketplace</div>
+      <div class="navitem" data-page="watch"><span class="navicon">▶️</span>Watch</div>
+      <div class="navitem" data-page="memories"><span class="navicon">📅</span>Memories</div>
+      <div class="card" style="margin-top:16px"><b>Your Zeez community</b><p class="muted" style="font-size:13px">Share updates and keep up with people you know.</p></div>
+    </aside>
+    <main id="mainContent">
+      <div id="homePage">
+        <div class="storyrow" id="stories"></div>
+        <div class="card">
+          <div class="create-head"><span id="composerAvatar" class="avatar">Z</span><input id="postText" placeholder="What's on your mind?"></div>
+          <div class="create-actions"><button id="addPostImage">🖼️ Photo</button><button id="addPostVideo">🎥 Video</button><button id="addReel">▶ Reel</button><button id="postButton" class="primary">Post</button></div>
+          <input id="postImageFile" type="file" accept="image/*" class="hidden">
+          <input id="postVideoFile" type="file" accept="video/*" class="hidden">
+          <input id="postImageUrl" placeholder="Optional image link (https://...)" style="display:none;width:100%;padding:9px;margin-top:8px;border:1px solid var(--line);border-radius:7px">
+        </div>
+        <div class="feed-filter"><button id="showAllPosts" class="active">All posts</button><button id="showReels">▶ Reels</button></div><div id="feed"></div>
+      </div>
+      <div id="otherPage" class="hidden"></div>
+    </main>
+    <aside class="rightbar">
+      <div class="card"><div class="section-title">Contacts</div><div id="contacts"></div></div>
+      <div class="card"><div class="section-title">People you may know</div><div id="suggestions"></div></div>
+      <div class="card"><div class="section-title">Birthdays</div><div class="birthday">🎂 Keep in touch with friends and celebrate their special days.</div></div>
+      <div class="card"><div class="section-title">Sponsored</div><div class="muted">Community announcements and promotions may appear here.</div></div>
+    </aside>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<button id="chatLaunch" class="chat-launch hidden">💬 Chat</button>
+<div id="chatPanel" class="chat-panel hidden">
+  <div class="chat-title"><span>Messenger</span><button id="closeChat" style="padding:2px 8px;background:#ffffff22;color:white">×</button></div>
+  <div id="chatMessages" class="chat-messages"></div>
+  <div class="chat-send"><input id="chatInput" placeholder="Write a message..."><button id="chatSend" class="primary">Send</button></div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+// Zeez Firebase web-app configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAbGUJV3Ec1VvzcwiKnGS3SceJ1c96CmLE",
+  authDomain: "zeez-app-c4edc.firebaseapp.com",
+  projectId: "zeez-app-c4edc",
+  storageBucket: "zeez-app-c4edc.firebasestorage.app",
+  messagingSenderId: "777510826845",
+  appId: "1:777510826845:web:c2a75c1fc3fc779afeeeb4",
+  measurementId: "G-FSFPRY0V1Y"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+
+// Cloudinary unsigned image upload settings for Zeez.
+// The upload preset must be configured as Unsigned in Cloudinary.
+const CLOUDINARY_CLOUD_NAME = "rctzacqr";
+const CLOUDINARY_UPLOAD_PRESET = "mI_default";
+async function uploadZeezImage(dataUrl, folderName) {
+  const form = new FormData();
+  form.append("file", dataUrl);
+  form.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  form.append("folder", "zeez/" + folderName);
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+    method: "POST", body: form
+  });
+  const result = await response.json();
+  if (!response.ok || !result.secure_url) {
+    throw new Error(result.error?.message || "Cloudinary could not upload the image. Check that the upload preset is Unsigned.");
+  }
+  return result.secure_url;
+}
+
+const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let users=read('zeez_users',[]), posts=read('zeez_posts',[]), current=read('zeez_current',null), friends=read('zeez_friends',{}), notifications=read('zeez_notifications',{}), stories=read('zeez_stories',[]), chats=read('zeez_chats',{}), activePage='home', selectedChat=null, pendingImage='';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const me=()=>users.find(u=>u.id===current);
+const userBy=id=>users.find(u=>u.id===id);
+const avatar=(u,size=38)=>`<img class="avatar" style="width:${size}px;height:${size}px" src="${esc(u?.photo||'')}" onerror="this.outerHTML='<span class=&quot;avatar&quot; style=&quot;width:${size}px;height:${size}px&quot;>${esc((u?.first||'Z')[0].toUpperCase())}</span>'">`;
+function persist(){save('zeez_users',users);save('zeez_posts',posts);save('zeez_friends',friends);save('zeez_notifications',notifications);save('zeez_stories',stories);save('zeez_chats',chats)}
+function showAuth(){ $('authScreen').classList.remove('hidden');$('app').classList.add('hidden');$('chatLaunch').classList.add('hidden');$('chatPanel').classList.add('hidden')}
+function showApp(){if(!me()){current=null;save('zeez_current',null);return showAuth()}$('authScreen').classList.add('hidden');$('app').classList.remove('hidden');$('chatLaunch').classList.remove('hidden');$('topAvatar').outerHTML=avatar(me(),38).replace('<img','<img id="topAvatar"');$('composerAvatar').outerHTML=avatar(me(),38).replace('<img','<img id="composerAvatar"');renderAll()}
+function signupModal(){ $('modalRoot').innerHTML=`<div class="modal-back" id="modalBack"><div class="modal"><h2>Create your Zeez account</h2><form id="signupForm"><div style="display:flex;gap:8px"><input name="first" placeholder="First Name" required><input name="last" placeholder="Last Name" required></div><input name="email" type="email" placeholder="Email address" required><input name="password" type="password" minlength="6" placeholder="Password (at least 6 characters)" required><label class="muted">Date of birth</label><input name="dob" type="date" required><select name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select><div id="signupError" class="auth-error"></div><div class="modal-actions"><button type="button" id="cancelSignup">Cancel</button><button class="green" type="submit">Sign Up</button></div></form></div></div>`;
+$('cancelSignup').onclick=()=> $('modalRoot').innerHTML='';$('modalBack').onclick=e=>{if(e.target.id==='modalBack')$('modalRoot').innerHTML=''};
+$('signupForm').onsubmit=async e=>{
+ e.preventDefault();const f=new FormData(e.target),email=String(f.get('email')).trim().toLowerCase();
+ const signupError=$('signupError');signupError.textContent='Creating your account...';
+ try{
+  const credential=await createUserWithEmailAndPassword(auth,email,String(f.get('password')));
+  const u={id:credential.user.uid,first:String(f.get('first')).trim(),last:String(f.get('last')).trim(),email,dob:String(f.get('dob')),gender:String(f.get('gender')),bio:'',photo:'',cover:'',created:Date.now()};
+  await setDoc(doc(db,'users',u.id),u);
+  users=users.filter(x=>x.id!==u.id);users.push(u);current=u.id;save('zeez_current',current);persist();$('modalRoot').innerHTML='';showApp();
+ }catch(err){signupError.textContent=firebaseErrorMessage(err)}
+};
+}
+$('openSignup').onclick=signupModal;
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();const email=$('loginEmail').value.trim().toLowerCase(),pw=$('loginPassword').value;
+ $('authError').textContent='Signing in...';
+ try{await signInWithEmailAndPassword(auth,email,pw);$('authError').textContent='';}
+ catch(err){$('authError').textContent=firebaseErrorMessage(err)}
+};
+$('logoutBtn').onclick=async()=>{try{await signOut(auth)}catch(err){alert(firebaseErrorMessage(err))}};
+function firebaseErrorMessage(err){const code=err?.code||'';const messages={
+ 'auth/email-already-in-use':'This email already has a Zeez account.',
+ 'auth/invalid-email':'Please enter a valid email address.',
+ 'auth/weak-password':'Please choose a password with at least 6 characters.',
+ 'auth/invalid-credential':'Email or password is incorrect.',
+ 'auth/user-not-found':'No account was found with this email.',
+ 'auth/wrong-password':'Email or password is incorrect.',
+ 'auth/network-request-failed':'Network error. Check your internet connection and try again.',
+ 'permission-denied':'Firebase denied access. Check your Firestore security rules.'
+ };return messages[code]||err?.message||'Something went wrong. Please try again.'}
+onAuthStateChanged(auth,async firebaseUser=>{
+ if(!firebaseUser){current=null;save('zeez_current',null);showAuth();return}
+ try{
+  const snap=await getDoc(doc(db,'users',firebaseUser.uid));
+  let profile=snap.exists()?snap.data():{id:firebaseUser.uid,first:firebaseUser.displayName||'Zeez',last:'Member',email:firebaseUser.email||'',bio:'',photo:'',cover:'',created:Date.now()};
+  profile.id=firebaseUser.uid;profile.email=firebaseUser.email||profile.email;
+  users=users.filter(u=>u.id!==profile.id);users.push(profile);current=profile.id;save('zeez_current',current);save('zeez_users',users);showApp();
+ }catch(err){$('authError').textContent='Signed in, but could not load your profile: '+firebaseErrorMessage(err)}
+});
+function isFriend(id){return (friends[current]||[]).includes(id)}
+function addFriend(id){friends[current]=friends[current]||[];friends[id]=friends[id]||[];if(!friends[current].includes(id)){friends[current].push(id);friends[id].push(current)}persist();renderAll()}
+function notify(id,text){notifications[id]=notifications[id]||[];notifications[id].unshift({id:uid(),text,from:current,read:false,time:Date.now()});persist()}
+function renderAll(){renderFeed();renderStories();renderSide();$('notifBadge').textContent=(notifications[current]||[]).filter(n=>!n.read).length||''}
+function renderStories(){let list=stories.filter(s=>s.expires>Date.now());stories=list;save('zeez_stories',stories);$('stories').innerHTML=`<div class="story add" id="addStory"><span class="plus">+</span><b>Add Story</b></div>`+list.map(s=>{let u=userBy(s.user);return `<div class="story" style="${s.image?`background:linear-gradient(#0002,#0007),url('${esc(s.image)}') center/cover`:''}" data-story="${s.id}"><b>${esc(u?.first||'Member')}</b><small>${esc(s.text||'')}</small></div>`}).join('');$('addStory').onclick=()=>{let text=prompt('Write a short story (optional):');let image=prompt('Paste an image link (optional):')||'';stories.unshift({id:uid(),user:current,text:text||'',image,expires:Date.now()+86400000});save('zeez_stories',stories);renderStories()}}
+function postCard(p){let u=userBy(p.user),liked=(p.likes||[]).includes(current);return `<article class="card"><div class="post-head">${avatar(u)}<div style="flex:1"><div class="post-name" data-profile="${p.user}">${esc((u?.first||'User')+' '+(u?.last||''))}</div><div class="post-time">${new Date(p.time).toLocaleString()}</div></div>${p.user===current?`<button data-delete="${p.id}" style="background:transparent;color:var(--muted)">•••</button>`:''}</div>${p.text?`<div class="post-text">${esc(p.text)}</div>`:''}${p.mediaId?`<div class="video-post">${p.type==='reel'?'<span class="reel-tag">▶ REEL</span>':''}<video class="post-video" controls playsinline preload="metadata" data-media-id="${esc(p.mediaId)}"></video></div>`:''}${p.image?`<img class="post-image" src="${esc(p.image)}" alt="Post image" onerror="this.style.display='none'">`:''}<div class="post-stats"><span>👍 ${(p.likes||[]).length} likes</span><span>${(p.comments||[]).length} comments</span></div><div class="post-buttons"><button data-like="${p.id}" style="${liked?'color:#168a45':''}">${liked?'👍 Liked':'👍 Like'}</button><button data-comments="${p.id}">💬 Comment</button><button data-share="${p.id}">↗ Share</button></div><div id="comments-${p.id}" class="comment-list hidden">${(p.comments||[]).map(c=>{let cu=userBy(c.user);return `<div class="comment">${avatar(cu,30)}<div class="bubble"><b>${esc((cu?.first||'Member')+' '+(cu?.last||''))}</b>${esc(c.text)}</div></div>`}).join('')}<form class="comment-form" data-commentform="${p.id}"><input name="comment" placeholder="Write a comment..." required><button class="primary">Send</button></form></div></article>`}
+
+const zeezMediaDB='zeez_media_db', zeezMediaStore='videos';
+function openMediaDB(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){reject(new Error('This browser does not support local video storage.'));return}
+    const req=indexedDB.open(zeezMediaDB,1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(zeezMediaStore))db.createObjectStore(zeezMediaStore)};
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Could not open video storage.'));
+  });
+}
+async function saveVideoBlob(file){
+  const db=await openMediaDB(),id='video_'+uid();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(zeezMediaStore,'readwrite');
+    tx.objectStore(zeezMediaStore).put(file,id);
+    tx.oncomplete=()=>{db.close();resolve(id)};
+    tx.onerror=()=>{db.close();reject(tx.error||new Error('Could not save this video.'))};
+  });
+}
+async function getVideoBlob(id){
+  const db=await openMediaDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(zeezMediaStore,'readonly'),req=tx.objectStore(zeezMediaStore).get(id);
+    req.onsuccess=()=>{const result=req.result;db.close();resolve(result)};
+    req.onerror=()=>{db.close();reject(req.error)};
+  });
+}
+const zeezVideoUrls=new Map();
+async function hydrateVideoPosts(){
+  document.querySelectorAll('video[data-media-id]').forEach(async video=>{
+    const id=video.dataset.mediaId;if(zeezVideoUrls.has(id)){video.src=zeezVideoUrls.get(id);return}
+    try{const blob=await getVideoBlob(id);if(!blob){video.insertAdjacentHTML('afterend','<p class="muted">This video is unavailable on this device.</p>');return}
+      const url=URL.createObjectURL(blob);zeezVideoUrls.set(id,url);video.src=url;
+    }catch(_){video.insertAdjacentHTML('afterend','<p class="muted">Could not load this video.</p>')}
+  });
+}
+function setFeedMode(mode){
+  feedMode=mode;
+  $('showAllPosts')?.classList.toggle('active',mode==='all');
+  $('showReels')?.classList.toggle('active',mode==='reels');
+  renderFeed();
+}
+
+let feedMode='all';
+function renderFeed(){let q=$('searchInput').value.trim().toLowerCase();let arr=[...posts].filter(p=>feedMode==='all'||p.type==='reel').sort((a,b)=>b.time-a.time);if(q)arr=arr.filter(p=>p.text.toLowerCase().includes(q)||(userBy(p.user)?.first+' '+userBy(p.user)?.last).toLowerCase().includes(q));$('feed').innerHTML=arr.length?arr.map(postCard).join(''):'<div class="card empty">'+(feedMode==='reels'?'No reels yet. Be the first to share a reel!':'No posts yet. Be the first to share something!')+'</div>';hydrateVideoPosts()}
+function renderSide(){let others=users.filter(u=>u.id!==current),friendsList=others.filter(u=>isFriend(u.id)),suggest=others.filter(u=>!isFriend(u.id));$('contacts').innerHTML=friendsList.slice(0,8).map(u=>`<div class="mini-person">${avatar(u,32)}<div class="details">${esc(u.first+' '+u.last)}</div><button data-chat="${u.id}">Chat</button></div>`).join('')||'<div class="muted">No friends yet.</div>';$('suggestions').innerHTML=suggest.slice(0,6).map(u=>`<div class="mini-person">${avatar(u,32)}<div class="details">${esc(u.first+' '+u.last)}</div><button data-add="${u.id}">Add</button></div>`).join('')||'<div class="muted">No suggestions right now.</div>'}
+function profilePage(id){let u=userBy(id);if(!u)return;activePage='profile';let own=id===current;let ps=posts.filter(p=>p.user===id).sort((a,b)=>b.time-a.time);$('homePage').classList.add('hidden');$('otherPage').classList.remove('hidden');$('otherPage').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="profile-cover">${u.cover?`<img src="${esc(u.cover)}">`:''}</div><div class="profile-info">${avatar(u,110)}<div style="flex:1"><h2>${esc(u.first+' '+u.last)}</h2><div class="muted">${esc(u.bio||'No bio added yet.')}</div></div>${own?'<button class="primary" id="editProfile">Edit profile</button>':isFriend(id)?'<button>✓ Friends</button>':`<button class="primary" data-add="${id}">Add Friend</button>`}</div><div class="profile-tabs"><span data-tab="posts">Posts</span><span data-tab="about">About</span><span data-tab="friends">Friends</span></div></div><div id="profileContent">${ps.length?ps.map(postCard).join(''):'<div class="card empty">No posts yet.</div>'}</div>`;$('editProfile')?.addEventListener('click',editProfile);$('profileContent').dataset.user=id;hydrateVideoPosts()}
+function editProfile(){
+  let u=me();
+  $('modalRoot').innerHTML=`<div class="modal-back" id="editBack"><div class="modal"><h2>Edit profile</h2>
+  <label class="muted">About you</label><input id="editBio" placeholder="Bio" value="${esc(u.bio)}">
+  <label class="muted">Profile picture link (optional)</label><input id="editPhoto" placeholder="Paste profile picture URL" value="${esc(u.photo)}">
+  <label class="muted">Or choose a profile picture from your phone</label><input id="editPhotoFile" type="file" accept="image/*">
+  <label class="muted">Cover photo link (optional)</label><input id="editCover" placeholder="Paste cover photo URL" value="${esc(u.cover)}">
+  <label class="muted">Or choose a cover photo from your phone</label><input id="editCoverFile" type="file" accept="image/*">
+  <div class="muted" style="font-size:12px">Tip: choose a clear JPG or PNG image. Zeez will resize it before saving.</div>
+  <div class="auth-error" id="editError"></div>
+  <div class="modal-actions"><button id="editCancel">Cancel</button><button class="primary" id="editSave">Save</button></div></div></div>`;
+  $('editCancel').onclick=()=>$('modalRoot').innerHTML='';
+  $('editSave').onclick=async()=>{
+    const saveImage=async(file)=>{
+      if(!file)return '';
+      if(!file.type.startsWith('image/'))throw new Error('Please select an image file.');
+      const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Could not read that image.'));r.readAsDataURL(file)});
+      const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('That image could not be opened.'));im.src=data});
+      const max=900,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');
+      canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      return canvas.toDataURL('image/jpeg',0.78);
+    };
+    const saveButton=$('editSave');
+    try{
+      saveButton.disabled=true;saveButton.textContent='Saving...';
+      const photoFile=$('editPhotoFile').files[0],coverFile=$('editCoverFile').files[0];
+      const photoData=await saveImage(photoFile),coverData=await saveImage(coverFile);
+      const updated={...u,bio:$('editBio').value.trim()};
+      if(photoData) updated.photo=await uploadZeezImage(photoData,'profile-pictures');
+      else updated.photo=$('editPhoto').value.trim()||u.photo||'';
+      if(coverData) updated.cover=await uploadZeezImage(coverData,'cover-photos');
+      else updated.cover=$('editCover').value.trim()||u.cover||'';
+      await setDoc(doc(db,'users',current),updated,{merge:true});
+      users=users.map(x=>x.id===current?updated:x);
+      persist();$('modalRoot').innerHTML='';profilePage(current);showAppTop();
+    }catch(err){
+      $('editError').textContent=err.message||'Could not save your profile. Please try again.';
+      saveButton.disabled=false;saveButton.textContent='Save';
+    }
+  };
+}
+function showAppTop(){ $('topAvatar').outerHTML=avatar(me(),38).replace('<img','<img id="topAvatar"');$('composerAvatar').outerHTML=avatar(me(),38).replace('<img','<img id="composerAvatar"')}
+$('postButton').onclick=()=>{let text=$('postText').value.trim(),url=$('postImageUrl').value.trim();if(!text&&!url&&!pendingImage)return;posts.push({id:uid(),user:current,text,image:pendingImage||url,likes:[],comments:[],time:Date.now()});$('postText').value='';$('postImageUrl').value='';$('postImageUrl').style.display='none';pendingImage='';persist();setFeedMode('all')};
+$('addPostImage').onclick=()=>{$('postImageUrl').style.display=$('postImageUrl').style.display==='none'?'block':'none';$('postImageFile').click()};
+$('postImageFile').onchange=e=>{let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{pendingImage=r.result;$('postImageUrl').value='Image selected from device'};r.readAsDataURL(file)};
+let pendingVideoType='video';
+$('addPostVideo').onclick=()=>{pendingVideoType='video';$('postVideoFile').click()};
+$('addReel').onclick=()=>{pendingVideoType='reel';$('postVideoFile').click()};
+$('postVideoFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('video/')){alert('Please choose a video file.');e.target.value='';return}
+  if(file.size>100*1024*1024){alert('Please choose a video smaller than 100 MB for this browser-based version.');e.target.value='';return}
+  const caption=($('postText').value||'').trim();
+  try{
+    const mediaId=await saveVideoBlob(file);
+    posts.push({id:uid(),user:current,text:caption,mediaId,type:pendingVideoType,likes:[],comments:[],time:Date.now()});
+    $('postText').value='';$('postVideoFile').value='';persist();setFeedMode(pendingVideoType==='reel'?'reels':'all');
+  }catch(err){alert(err.message||'Could not save the video. Check available phone storage and try again.')}
+};
+$('showAllPosts').onclick=()=>setFeedMode('all');$('showReels').onclick=()=>setFeedMode('reels');
+
+function refreshPostArea(postId,openComments=false){
+  const profileBox=$('profileContent');
+  if(activePage==='profile'&&profileBox&&!profileBox.classList.contains('hidden')){
+    const owner=profileBox.dataset.user||current;
+    profilePage(owner);
+  }else{
+    renderFeed();
+  }
+  if(openComments){
+    const list=$('comments-'+postId);
+    if(list)list.classList.remove('hidden');
+    const input=list?.querySelector('input[name="comment"]');
+    input?.focus();
+  }
+}
+async function copyText(text){
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true;}
+  }catch(_){}
+  const field=document.createElement('textarea');
+  field.value=text;field.style.position='fixed';field.style.opacity='0';
+  document.body.appendChild(field);field.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+  field.remove();return ok;
+}
+function openShare(postId){
+  const p=posts.find(x=>x.id===postId);if(!p)return;
+  const author=userBy(p.user),authorName=(author?.first||'Zeez')+' '+(author?.last||'member');
+  const text=((p.text||'').trim()||'Check out this post on Zeez')+' — '+authorName;
+  const pageUrl=location.protocol==='http:'||location.protocol==='https:'?location.href:'';
+  const shareUrl=pageUrl?new URL(location.href):null;
+  if(shareUrl)shareUrl.hash='post-'+encodeURIComponent(postId);
+  const payload=shareUrl?shareUrl.href:text;
+  $('modalRoot').innerHTML=`<div class="modal-back" id="shareBack"><div class="modal"><h2>Share this post</h2><p class="muted">Share a post from Zeez with your friends.</p><div class="share-options">
+    <button class="share-option" data-share-action="native">📲 Share from phone</button>
+    <button class="share-option" data-share-action="whatsapp">🟢 WhatsApp</button>
+    <button class="share-option" data-share-action="facebook">🔵 Facebook</button>
+    <button class="share-option" data-share-action="copy">🔗 Copy ${pageUrl?'post link':'post text'}</button>
+  </div><div class="modal-actions"><button id="shareClose">Close</button></div></div></div>`;
+  $('shareClose').onclick=()=>$('modalRoot').innerHTML='';
+  $('shareBack').addEventListener('click',e=>{if(e.target.id==='shareBack')$('modalRoot').innerHTML=''});
+  $('shareBack').addEventListener('click',async e=>{
+    const b=e.target.closest('[data-share-action]');if(!b)return;
+    const action=b.dataset.shareAction;
+    if(action==='native'){
+      if(navigator.share){
+        try{await navigator.share({title:'Zeez post',text,url:shareUrl?shareUrl.href:undefined})}catch(err){if(err.name!=='AbortError')alert('Sharing was not completed. You can choose WhatsApp or Copy instead.')}
+      }else alert('Your browser does not support the phone sharing menu. Choose WhatsApp or Copy instead.');
+    }
+    if(action==='whatsapp')window.open('https://wa.me/?text='+encodeURIComponent(text+(shareUrl?'\n'+shareUrl.href:'')),'_blank','noopener');
+    if(action==='facebook'){
+      if(!shareUrl)alert('Facebook sharing needs Zeez to be hosted online first. You can use WhatsApp or Copy for now.');
+      else window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareUrl.href),'_blank','noopener');
+    }
+    if(action==='copy'){
+      const ok=await copyText(payload);
+      alert(ok?(shareUrl?'Post link copied.':'Post text copied.'):'Copy was blocked by this browser. Select and copy the post text manually.');
+    }
+  });
+}
+function handlePostClick(e){
+  const b=e.target.closest('button,[data-profile]');if(!b)return;
+  if(b.dataset.profile){profilePage(b.dataset.profile);return}
+  if(b.dataset.like){
+    const p=posts.find(x=>x.id===b.dataset.like);if(!p)return;
+    p.likes=p.likes||[];
+    if(p.likes.includes(current))p.likes=p.likes.filter(x=>x!==current);
+    else{p.likes.push(current);if(p.user!==current)notify(p.user,me().first+' liked your post')}
+    persist();refreshPostArea(p.id);return;
+  }
+  if(b.dataset.comments){
+    const list=$('comments-'+b.dataset.comments);
+    if(list){list.classList.toggle('hidden');if(!list.classList.contains('hidden'))list.querySelector('input[name="comment"]')?.focus()}
+    return;
+  }
+  if(b.dataset.delete){
+    if(confirm('Delete this post?')){posts=posts.filter(p=>p.id!==b.dataset.delete);persist();refreshPostArea(b.dataset.delete)}
+    return;
+  }
+  if(b.dataset.share){openShare(b.dataset.share);return}
+}
+function handlePostSubmit(e){
+  const form=e.target.closest('[data-commentform]');if(!form)return;
+  e.preventDefault();
+  const p=posts.find(x=>x.id===form.dataset.commentform);
+  const field=form.querySelector('input[name="comment"]');
+  const text=(field?.value||'').trim();if(!p||!text)return;
+  p.comments=p.comments||[];p.comments.push({user:current,text,time:Date.now()});
+  if(p.user!==current)notify(p.user,me().first+' commented on your post');
+  persist();refreshPostArea(p.id,true);
+}
+['feed','otherPage'].forEach(id=>{
+  const area=$(id);
+  if(area){area.addEventListener('click',handlePostClick);area.addEventListener('submit',handlePostSubmit)}
+});
+
+$('searchInput').oninput=()=>{if(activePage==='home')renderFeed();else if(activePage==='friends')renderOther(activePage)};
+function renderOther(page){activePage=page;$('homePage').classList.add('hidden');$('otherPage').classList.remove('hidden');let title={friends:'Friends',groups:'Groups',marketplace:'Marketplace',watch:'Watch',memories:'Memories'}[page]||'Zeez';if(page==='friends'){let q=$('searchInput').value.toLowerCase(),list=users.filter(u=>u.id!==current&&(u.first+' '+u.last).toLowerCase().includes(q));$('otherPage').innerHTML=`<div class="card"><h2>Friends</h2><div class="muted">People on Zeez</div>${list.map(u=>`<div class="mini-person">${avatar(u,48)}<div class="details"><b>${esc(u.first+' '+u.last)}</b><small>${isFriend(u.id)?'Friend':'You may know this person'}</small></div>${isFriend(u.id)?'<button disabled>Friends</button>':`<button data-add="${u.id}">Add Friend</button>`}</div>`).join('')||'<div class="empty">No people found.</div>'}</div>`}else $('otherPage').innerHTML=`<div class="card"><h2>${title}</h2><div class="empty">${page==='groups'?'Groups feature preview.':'Nothing to show here yet.'}</div></div>`}
+document.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('active'));n.classList.add('active');let p=n.dataset.page;if(p==='home'){activePage='home';$('otherPage').classList.add('hidden');$('homePage').classList.remove('hidden');renderFeed()}else renderOther(p)});
+$('otherPage').addEventListener('click',e=>{let add=e.target.closest('[data-add]');if(add){addFriend(add.dataset.add);if(activePage==='profile')profilePage(add.dataset.add);else renderOther(activePage);return}let tab=e.target.closest('[data-tab]');if(tab){let id=$('profileContent').dataset.user,u=userBy(id),box=$('profileContent');if(tab.dataset.tab==='about')box.innerHTML=`<div class="card"><h3>About ${esc(u.first)}</h3><p><b>Email:</b> ${esc(u.email)}</p><p><b>Birthday:</b> ${esc(u.dob||'Not shared')}</p><p><b>Bio:</b> ${esc(u.bio||'No bio added')}</p></div>`;if(tab.dataset.tab==='friends'){let fl=(friends[id]||[]).map(userBy).filter(Boolean);box.innerHTML=`<div class="card"><h3>Friends</h3>${fl.map(x=>`<div class="mini-person">${avatar(x,40)}${esc(x.first+' '+x.last)}</div>`).join('')||'No friends yet.'}</div>`}if(tab.dataset.tab==='posts')profilePage(id)}});
+$('otherPage').addEventListener('click',e=>{let chat=e.target.closest('[data-chat]');if(chat)openChat(chat.dataset.chat)});
+$('contacts').addEventListener('click',e=>{let b=e.target.closest('[data-chat]');if(b)openChat(b.dataset.chat)});
+$('suggestions').addEventListener('click',e=>{let b=e.target.closest('[data-add]');if(b)addFriend(b.dataset.add)});
+$('otherPage').addEventListener('click',e=>{let b=e.target.closest('[data-add]');if(b)addFriend(b.dataset.add)});
+$('myProfileBtn').onclick=()=>profilePage(current);
+$('darkToggle').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('zeez_dark',document.body.classList.contains('dark')?'1':'0')};
+if(localStorage.getItem('zeez_dark')==='1')document.body.classList.add('dark');
+$('notifBtn').onclick=()=>{let ns=notifications[current]||[];alert(ns.length?ns.map(n=>n.text).join('\\n'):'You have no notifications.');ns.forEach(n=>n.read=true);persist();$('notifBadge').textContent=''};
+function openChat(id){selectedChat=id;$('chatPanel').classList.remove('hidden');renderChat()}
+function renderChat(){let key=[current,selectedChat].sort().join('_'),msgs=chats[key]||[];$('chatMessages').innerHTML=msgs.map(m=>`<div class="chat-msg ${m.from===current?'mine':''}">${esc(m.text)}</div>`).join('');$('chatMessages').scrollTop=$('chatMessages').scrollHeight}
+$('chatLaunch').onclick=()=>{$('chatPanel').classList.toggle('hidden');if(!$('chatPanel').classList.contains('hidden')){let f=(friends[current]||[])[0];if(f){selectedChat=f;renderChat()}else $('chatMessages').innerHTML='<div class="empty">Add a friend to start a chat.</div>'}};
+$('closeChat').onclick=()=>$('chatPanel').classList.add('hidden');
+$('chatSend').onclick=()=>{let text=$('chatInput').value.trim();if(!text||!selectedChat)return;let key=[current,selectedChat].sort().join('_');chats[key]=chats[key]||[];chats[key].push({from:current,text,time:Date.now()});$('chatInput').value='';persist();renderChat()};
+$('chatInput').onkeydown=e=>{if(e.key==='Enter')$('chatSend').click()};
+if(current&&me())showApp();else showAuth();
+</script>
+</body>
+</html>
